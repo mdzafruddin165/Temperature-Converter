@@ -1,0 +1,230 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #6e8efb, #a777e3);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background-color: white;
+    border-radius: 16px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+    padding: 32px;
+    width: 100%;
+    max-width: 720px;
+}
+
+h1 {
+    color: #1f2937; /* slate-800 */
+    text-align: center;
+    margin-bottom: 24px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.converter-box {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+label {
+    font-size: 14px;
+    color: #374151; /* gray-700 */
+    font-weight: 600;
+}
+
+.helper {
+    color: #6b7280; /* gray-500 */
+    font-size: 12px;
+}
+
+.input-group {
+    display: flex;
+    gap: 12px;
+    align-items: stretch;
+}
+
+input, select {
+    padding: 12px 14px;
+    border: 1px solid #e5e7eb; /* gray-200 */
+    border-radius: 10px;
+    font-size: 16px;
+    transition: all 0.2s ease;
+    background: #fff;
+    color: #111827; /* gray-900 */
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #6e8efb;
+    box-shadow: 0 0 0 4px rgba(110, 142, 251, 0.18);
+}
+
+input[type="number"] {
+    flex: 1;
+}
+
+.result-card {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border: 1px dashed #e5e7eb;
+    border-radius: 10px;
+    background: #f9fafb; /* gray-50 */
+}
+
+.result-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.result-unit {
+    font-size: 18px;
+    color: #6b7280;
+    font-weight: 600;
+}
+
+.conversion-arrow {
+    text-align: center;
+    font-size: 22px;
+    color: #6b7280;
+    margin: 4px 0;
+}
+
+button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.primary {
+    background-color: #4CAF50;
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(76, 175, 80, 0.25);
+}
+.primary:hover { background-color: #43a047; }
+
+.secondary {
+    background-color: #eef2ff; /* indigo-50 */
+    color: #3730a3; /* indigo-800 */
+}
+.secondary:hover { background-color: #e0e7ff; }
+
+.controls-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.left-controls, .right-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.inline { margin-right: 6px; }
+
+/* Toggle Switch */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 28px;
+}
+
+.switch input { display: none; }
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #e5e7eb;
+    transition: .2s;
+    border-radius: 999px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 22px; width: 22px;
+    left: 3px; top: 3px;
+    background-color: white;
+    transition: .2s;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+input:checked + .slider {
+    background-color: #6e8efb;
+}
+
+input:checked + .slider:before {
+    transform: translateX(20px);
+}
+
+.switch-label { color: #374151; font-size: 14px; }
+
+.error-message {
+    color: #b91c1c; /* red-700 */
+    margin-top: 10px;
+    text-align: center;
+    min-height: 20px;
+    background: #fee2e2; /* red-100 */
+    border: 1px solid #fecaca; /* red-200 */
+    border-radius: 8px;
+    padding: 8px 10px;
+}
+
+/* Responsive design */
+@media (max-width: 540px) {
+    .container {
+        padding: 20px;
+    }
+    
+    .input-group {
+        flex-direction: column;
+    }
+    
+    input, select, .result-card {
+        width: 100%;
+    }
+    
+    .controls-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .right-controls { justify-content: space-between; }
+}

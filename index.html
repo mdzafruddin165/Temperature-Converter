@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Converter</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Temperature Converter</h1>
+        <div class="converter-box" role="form" aria-label="Temperature converter">
+            <div class="field">
+                <label for="temperature">Value</label>
+                <div class="input-group">
+                    <input type="number" id="temperature" placeholder="Enter temperature" step="0.01" required aria-describedby="valueHelp">
+                    <select id="fromUnit" aria-label="From unit">
+                        <option value="celsius">Celsius (°C)</option>
+                        <option value="fahrenheit">Fahrenheit (°F)</option>
+                        <option value="kelvin">Kelvin (K)</option>
+                    </select>
+                </div>
+                <small id="valueHelp" class="helper">Tip: You can type negative values for °C/°F. Kelvin must be ≥ 0.</small>
+            </div>
+
+            <div class="conversion-arrow" aria-hidden="true">→</div>
+
+            <div class="field">
+                <label for="toUnit">Convert to</label>
+                <div class="input-group">
+                    <div class="result-card" aria-live="polite" aria-atomic="true">
+                        <div id="resultValue" class="result-value">0</div>
+                        <div id="resultUnit" class="result-unit">°F</div>
+                    </div>
+                    <select id="toUnit" aria-label="To unit">
+                        <option value="fahrenheit">Fahrenheit (°F)</option>
+                        <option value="celsius">Celsius (°C)</option>
+                        <option value="kelvin">Kelvin (K)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="controls-row">
+                <div class="left-controls">
+                    <button id="convertBtn" class="primary">Convert</button>
+                    <button id="swapBtn" class="secondary" title="Swap units" aria-label="Swap units">↔</button>
+                    <button id="copyBtn" class="secondary" title="Copy result" aria-label="Copy result">Copy</button>
+                </div>
+                <div class="right-controls">
+                    <label class="inline" for="precision">Precision</label>
+                    <select id="precision" aria-label="Decimal precision">
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2" selected>2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                    </select>
+                    <label class="switch">
+                        <input type="checkbox" id="autoConvert" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <span class="switch-label">Auto convert</span>
+                </div>
+            </div>
+        </div>
+        <div id="error" class="error-message" role="alert"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
